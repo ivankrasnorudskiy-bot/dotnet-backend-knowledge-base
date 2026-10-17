@@ -1,0 +1,44 @@
+{
+  "collapse-filter": true,
+  "search": "",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": true,
+  "colorGroups": [
+    {
+      "query": "tag:#marshal",
+      "color": {
+        "a": 1,
+        "rgb": 13959423
+      }
+    },
+    {
+      "query": "tag:#general",
+      "color": {
+        "a": 1,
+        "rgb": 58921
+      }
+    },
+    {
+      "query": "tag:#officer",
+      "color": {
+        "a": 1,
+        "rgb": 55526
+      }
+    }
+  ],
+  "collapse-display": false,
+  "showArrow": false,
+  "textFadeMultiplier": -0.4,
+  "nodeSizeMultiplier": 1.51000893655049,
+  "lineSizeMultiplier": 1.56474530831099,
+  "collapse-forces": false,
+  "centerStrength": 0.34707327971403,
+  "repelStrength": 11.6874184750385,
+  "linkStrength": 1,
+  "linkDistance": 208,
+  "scale": 0.46918796510680755,
+  "close": true
+}
