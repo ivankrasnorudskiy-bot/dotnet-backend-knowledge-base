@@ -1,0 +1,29 @@
+{
+	"nodes":[
+		{"id":"e76cbaf31c6f976f","type":"file","file":"Картинки/Нефункциональные требования.pdf","subpath":"#page=1","x":280,"y":-1040,"width":1080,"height":1520},
+		{"id":"141104b72266564f","type":"file","file":"Картинки/16080944a98cee59a5411d1a5177fb9c.png","x":400,"y":720,"width":1127,"height":1600},
+		{"id":"3f3ff100f6a3ad8a","type":"file","file":"Картинки/Pasted image 20250621165148.png","x":4280,"y":-200,"width":985,"height":420},
+		{"id":"df1af168c0647100","type":"file","file":"Картинки/31fefa2fa1b28f52647f0493b8fd40ec.png","x":3737,"y":669,"width":2072,"height":1000},
+		{"id":"51da254c1cd729db","type":"file","file":"Картинки/Pasted image 20250621165554.png","x":7072,"y":-200,"width":902,"height":365},
+		{"id":"acb37b0b8fdba728","type":"file","file":"Картинки/05e77d32a9955536e8d61710e7714694.png","x":2600,"y":680,"width":720,"height":977},
+		{"id":"83a621631f190707","type":"file","file":"Картинки/Pasted image 20250621165948.png","x":-580,"y":740,"width":725,"height":320},
+		{"id":"82aa99a135438f2e","type":"file","file":"Картинки/Pasted image 20250621171122.png","x":-580,"y":1180,"width":730,"height":340},
+		{"id":"b2d951e5d6770877","type":"file","file":"Картинки/Pasted image 20250621171144.png","x":-580,"y":1680,"width":730,"height":526},
+		{"id":"41fccbe5db2d9314","type":"file","file":"Картинки/Функциональные требования к системе 1.pdf","subpath":"#page=1","x":-460,"y":-820,"width":740,"height":940},
+		{"id":"2cfdd405405ceaf4","type":"file","file":"Картинки/Определение нагрузки 1.pdf","subpath":"#page=1","x":1360,"y":-860,"width":773,"height":1060},
+		{"id":"cd01ded467393b08","type":"file","file":"Картинки/Проектирование API.pdf","x":2562,"y":-860,"width":796,"height":1140},
+		{"id":"b948e81a9a259f5a","type":"text","text":"","x":6437,"y":1248,"width":250,"height":60},
+		{"id":"c6c83d277a07bf6e","type":"file","file":"Картинки/ba5bc0ba12cb09e3577838db72a838ea.png","x":6000,"y":669,"width":2565,"height":972}
+	],
+	"edges":[
+		{"id":"021f0cfcb13a20ea","fromNode":"41fccbe5db2d9314","fromSide":"bottom","toNode":"141104b72266564f","toSide":"top"},
+		{"id":"1885707a2e855e3f","fromNode":"e76cbaf31c6f976f","fromSide":"bottom","toNode":"141104b72266564f","toSide":"top"},
+		{"id":"838c282a81a12b9f","fromNode":"2cfdd405405ceaf4","fromSide":"bottom","toNode":"141104b72266564f","toSide":"top"},
+		{"id":"1c0bb384963e1e29","fromNode":"cd01ded467393b08","fromSide":"bottom","toNode":"acb37b0b8fdba728","toSide":"top"},
+		{"id":"a2b314c3734585c8","fromNode":"3f3ff100f6a3ad8a","fromSide":"bottom","toNode":"df1af168c0647100","toSide":"top"},
+		{"id":"b490886c7cc52a3e","fromNode":"51da254c1cd729db","fromSide":"bottom","toNode":"c6c83d277a07bf6e","toSide":"top"},
+		{"id":"1517429f56f67e73","fromNode":"141104b72266564f","fromSide":"left","toNode":"83a621631f190707","toSide":"right"},
+		{"id":"912c02efe7a07a3d","fromNode":"82aa99a135438f2e","fromSide":"right","toNode":"141104b72266564f","toSide":"left"},
+		{"id":"d60910b44073df02","fromNode":"b2d951e5d6770877","fromSide":"right","toNode":"141104b72266564f","toSide":"left"}
+	]
+}
