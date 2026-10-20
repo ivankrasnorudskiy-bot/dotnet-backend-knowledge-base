@@ -20,14 +20,16 @@
 
 2. Объект ожидания должен реализовать интерфейс INotifyCompletion, который обязывает реализовать метод void OnCompleted(Action continuation). Также он должен иметь экземплярные свойство bool IsCompleted, метод void GetResult(). Может быть как структурой, так и классом.
 
-```cs public class Program
+``` csharp
+public class Program
 {
     public static async Task Main()
     {
         await 1;
     }
 }
-
+```
+``` csharp
 public static class WeirdExtensions
 {
     public static AnyTypeAwaiter GetAwaiter(this int number) => new AnyTypeAwaiter();

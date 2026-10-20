@@ -100,7 +100,7 @@ foreach (var pair in dictionary)
 
 Удалять элементы можно не только по ключу, но и по точному совпадению key + value, причем атомарно! Это недокументированная возможность, скрытая за explicit-реализацией интерфейса ICollection. Она позволяет безопасно очищать такой кэш даже в условиях гонки с обновлением значения:
 
-```cs
+```csharp
 var collection = cache as ICollection<KeyValuePair<MyKey, MyValue>>
 
 foreach (var pair in cache)
