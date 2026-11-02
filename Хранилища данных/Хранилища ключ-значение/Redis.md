@@ -1,1 +1,2 @@
-[[Redis Cluster (AP доступность-отказоустойчивость]]
+[[Redis Cluster]]
+[[REDLOCK]]
