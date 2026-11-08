@@ -1,4 +1,4 @@
-#officer
+
 
 ## Что делает EF Core
 

@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="620" viewBox="0 0 2400 620">
+  <rect width="2400" height="620" rx="28" fill="#fafafa" stroke="#222" stroke-width="5"/>
+  <text x="1200" y="62" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" font-weight="700">АРТЕФАКТ: ЗАФИКСИРОВАННЫЕ ТРЕБОВАНИЯ</text>
+
+  <g font-family="Arial, sans-serif">
+    <rect x="45" y="105" width="735" height="390" rx="22" fill="#dceeff" stroke="#1d5178" stroke-width="4"/>
+    <text x="80" y="160" font-size="31" font-weight="700">ГРАНИЦЫ ЗАДАЧИ</text>
+    <text x="80" y="215" font-size="25" font-weight="700">Делаем:</text>
+    <text x="105" y="250" font-size="22">• зарегистрироваться и войти</text>
+    <text x="105" y="284" font-size="22">• найти ближайший самокат</text>
+    <text x="105" y="318" font-size="22">• начать и завершить аренду</text>
+    <text x="105" y="352" font-size="22">• оплатить и посмотреть историю</text>
+    <text x="80" y="407" font-size="25" font-weight="700">Не делаем:</text>
+    <text x="105" y="447" font-size="22">• бонусы, поддержку, работу операторов</text>
+
+    <rect x="832" y="105" width="735" height="390" rx="22" fill="#e4f5df" stroke="#397342" stroke-width="4"/>
+    <text x="867" y="160" font-size="31" font-weight="700">МАСШТАБ И ДАННЫЕ</text>
+    <text x="867" y="225" font-size="25">Активность</text>
+    <text x="1515" y="225" text-anchor="end" font-size="25" font-weight="700">1 млн/день · 10 млн/месяц</text>
+    <text x="867" y="285" font-size="25">Самокаты</text>
+    <text x="1515" y="285" text-anchor="end" font-size="25" font-weight="700">200 000 устройств</text>
+    <text x="867" y="345" font-size="25">Поездки</text>
+    <text x="1515" y="345" text-anchor="end" font-size="25" font-weight="700">500 000 в день</text>
+    <text x="867" y="415" font-size="23" fill="#222">Пик ≈ 10 × среднего</text>
+    <text x="867" y="455" font-size="23" fill="#222">Координата каждые 10 с · хранить 7 дней</text>
+
+    <rect x="1619" y="105" width="735" height="390" rx="22" fill="#fff0c7" stroke="#936e13" stroke-width="4"/>
+    <text x="1654" y="160" font-size="31" font-weight="700">КРИТИЧНЫЕ КАЧЕСТВА</text>
+    <text x="1654" y="220" font-size="25" font-weight="700">Поиск:</text>
+    <text x="1680" y="260" font-size="23">• ответ p95 до 200 мс</text>
+    <text x="1680" y="298" font-size="23">• координаты могут отставать на 10 с</text>
+    <text x="1654" y="355" font-size="25" font-weight="700">Аренда:</text>
+    <text x="1680" y="392" font-size="22">• нельзя создать две активные аренды</text>
+    <text x="1680" y="426" font-size="22">• нельзя потерять подтверждённую аренду</text>
+    <text x="1680" y="460" font-size="22">• разблокировка до 3 с, платёж до 5 с</text>
+  </g>
+
+  <rect x="420" y="530" width="1560" height="60" rx="15" fill="#111"/>
+  <text x="1200" y="570" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="white">УЧЕБНЫЕ ДОПУЩЕНИЯ - НА СОБЕСЕ ИХ НУЖНО СОГЛАСОВАТЬ</text>
+</svg>

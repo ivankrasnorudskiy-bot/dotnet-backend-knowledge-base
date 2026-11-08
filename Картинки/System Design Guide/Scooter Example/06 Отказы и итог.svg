@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="680" viewBox="0 0 2400 680">
+  <rect width="2400" height="680" rx="28" fill="#fafafa" stroke="#222" stroke-width="5"/>
+  <text x="1200" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" font-weight="700">АРТЕФАКТ: ТАБЛИЦА ОТКАЗОВ И ИТОГОВЫЙ КОМПРОМИСС</text>
+
+  <g font-family="Arial, sans-serif">
+    <rect x="45" y="95" width="2310" height="62" fill="#222"/>
+    <text x="80" y="136" font-size="25" font-weight="700" fill="white">СИТУАЦИЯ</text>
+    <text x="680" y="136" font-size="25" font-weight="700" fill="white">ОЖИДАЕМОЕ ПОВЕДЕНИЕ</text>
+    <text x="1870" y="136" font-size="25" font-weight="700" fill="white">ЧТО ЗАЩИЩАЕТ</text>
+
+    <g font-size="22" fill="#222">
+      <rect x="45" y="157" width="2310" height="78" fill="#dceeff"/>
+      <text x="80" y="205">Повтор «Начать аренду»</text>
+      <text x="680" y="205">Вернуть результат первого запроса, не создавать новую аренду</text>
+      <text x="1870" y="205">Идентификатор запроса</text>
+
+      <rect x="45" y="235" width="2310" height="78" fill="#f6f6f6"/>
+      <text x="80" y="283">Падает экземпляр сервиса</text>
+      <text x="680" y="283">Другой экземпляр продолжает; Pending-операция остаётся в базе</text>
+      <text x="1870" y="283">Несколько экземпляров</text>
+
+      <rect x="45" y="313" width="2310" height="78" fill="#f8dddd"/>
+      <text x="80" y="361">База аренд недоступна</text>
+      <text x="680" y="361">Новые аренды отклоняются; поиск самокатов продолжает работать</text>
+      <text x="1870" y="361">Разделение сценариев</text>
+
+      <rect x="45" y="391" width="2310" height="78" fill="#f6f6f6"/>
+      <text x="80" y="439">Телеметрия задержалась</text>
+      <text x="680" y="439">Показать последнюю позицию и время её обновления</text>
+      <text x="1870" y="439">Допустимое отставание</text>
+
+      <rect x="45" y="469" width="2310" height="78" fill="#fff0c7"/>
+      <text x="80" y="517">Платёжная система тормозит</text>
+      <text x="680" y="517">Если бизнес допускает: завершить поездку, сохранить долг и обработать позже</text>
+      <text x="1870" y="517">Отложенная обработка</text>
+    </g>
+  </g>
+
+  <rect x="145" y="575" width="2110" height="72" rx="17" fill="#111"/>
+  <text x="1200" y="607" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="white">ИТОГ: ПОИСК ДОСТУПЕН С НЕБОЛЬШИМ ОТСТАВАНИЕМ;</text>
+  <text x="1200" y="635" text-anchor="middle" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="white">АРЕНДА СТРОГО ЗАЩИЩЕНА ОТ ПОТЕРИ И ДУБЛЕЙ, НО МОЖЕТ ОТКАЗАТЬ ПРИ СБОЕ БАЗЫ</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="760" viewBox="0 0 2400 760">
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M0,0 L12,6 L0,12 Z" fill="#222"/>
+    </marker>
+  </defs>
+  <rect width="2400" height="760" rx="28" fill="#fafafa" stroke="#222" stroke-width="5"/>
+  <text x="1200" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="40" font-weight="700">АРТЕФАКТ: КАК ЗАПУСКАЕТСЯ АРЕНДА</text>
+
+  <g font-family="Arial, sans-serif" text-anchor="middle">
+    <g font-size="25" font-weight="700">
+      <rect x="70" y="95" width="310" height="80" rx="16" fill="#dceeff" stroke="#1d5178" stroke-width="3"/>
+      <text x="225" y="145">ПРИЛОЖЕНИЕ</text>
+      <rect x="520" y="95" width="310" height="80" rx="16" fill="#eee" stroke="#555" stroke-width="3"/>
+      <text x="675" y="145">ТОЧКА ВХОДА</text>
+      <rect x="970" y="95" width="310" height="80" rx="16" fill="#fff0c7" stroke="#936e13" stroke-width="3"/>
+      <text x="1125" y="145">СЕРВИС АРЕНДЫ</text>
+      <rect x="1420" y="95" width="310" height="80" rx="16" fill="#e4f5df" stroke="#397342" stroke-width="3"/>
+      <text x="1575" y="145">БАЗА АРЕНД</text>
+      <rect x="1870" y="95" width="450" height="80" rx="16" fill="#f8dddd" stroke="#8d3030" stroke-width="3"/>
+      <text x="2095" y="145">ШЛЮЗ САМОКАТОВ</text>
+    </g>
+
+    <g stroke="#777" stroke-width="3" stroke-dasharray="9 8">
+      <line x1="225" y1="175" x2="225" y2="700"/>
+      <line x1="675" y1="175" x2="675" y2="700"/>
+      <line x1="1125" y1="175" x2="1125" y2="700"/>
+      <line x1="1575" y1="175" x2="1575" y2="700"/>
+      <line x1="2095" y1="175" x2="2095" y2="700"/>
+    </g>
+
+    <g font-size="22" fill="#222">
+      <line x1="225" y1="230" x2="655" y2="230" stroke="#222" stroke-width="4" marker-end="url(#arrow)"/>
+      <text x="440" y="215">1. Начать аренду + идентификатор запроса</text>
+
+      <line x1="675" y1="310" x2="1105" y2="310" stroke="#222" stroke-width="4" marker-end="url(#arrow)"/>
+      <text x="890" y="295">2. Проверить пользователя и права</text>
+
+      <line x1="1125" y1="390" x2="1555" y2="390" stroke="#222" stroke-width="4" marker-end="url(#arrow)"/>
+      <text x="1340" y="375">3. Транзакция: Pending + резерв самоката</text>
+
+      <line x1="1125" y1="470" x2="2075" y2="470" stroke="#222" stroke-width="4" marker-end="url(#arrow)"/>
+      <text x="1600" y="455">4. Команда разблокировки с тем же идентификатором</text>
+
+      <line x1="2075" y1="550" x2="1145" y2="550" stroke="#397342" stroke-width="4" marker-end="url(#arrow)"/>
+      <text x="1610" y="535">5. Подтверждение разблокировки</text>
+
+      <line x1="1105" y1="610" x2="695" y2="610" stroke="#397342" stroke-width="4" marker-end="url(#arrow)"/>
+      <text x="900" y="595">6. Перевести в Active и вернуть результат</text>
+
+      <line x1="655" y1="660" x2="245" y2="660" stroke="#397342" stroke-width="4" marker-end="url(#arrow)"/>
+      <text x="450" y="645">7. Успешный ответ пользователю</text>
+    </g>
+  </g>
+
+  <rect x="430" y="700" width="1540" height="42" rx="12" fill="#111"/>
+  <text x="1200" y="728" text-anchor="middle" font-family="Arial, sans-serif" font-size="21" font-weight="700" fill="white">ПРИ ТАЙМАУТЕ: СТАТУС FAILED, ОСВОБОДИТЬ РЕЗЕРВ, ПОВТОР НЕ СОЗДАЁТ НОВУЮ АРЕНДУ</text>
+</svg>
