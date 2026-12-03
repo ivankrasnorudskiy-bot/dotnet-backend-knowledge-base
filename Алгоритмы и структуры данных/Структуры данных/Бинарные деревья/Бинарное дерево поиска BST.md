@@ -37,28 +37,31 @@
 
 #### Поиск элемента в BST
 
-Алгоритм:
+Если ключ меньше значения текущего узла, ищем слева. Если больше — справа. При равенстве возвращаем узел. Пустая ветвь означает, что такого ключа в дереве нет.
 
-1. Если дерево пустое, возвращаем None.
-    
-2. Если key == node.value, нашли элемент.
-    
-3. Если key < node.value, идем в левое поддерево.
-    
-4. Если key > node.value, идем в правое поддерево.
-    
+```csharp
+var root = new Node(10,
+    new Node(5, new Node(2), new Node(7)),
+    new Node(15, new Node(12), new Node(20)));
 
-Пример поиска в BST. Код построения дерева описан выше.
+Console.WriteLine(Find(root, 7)?.Value); // 7
+Console.WriteLine(Find(root, 8) is null); // True
 
-``` python
-def search(node, key):   
-	if not node or node.value == key:       
-	 return node  # Найден или отсутствует в дереве    
-	if key < node.value:        
-		 return search(node.left, key)    
-	return search(node.right, key)
-	found = search(root, 7)print(found.value if found else "Не найдено")  # Вывод: 7
+static Node? Find(Node? current, int key)
+{
+    while (current is not null)
+    {
+        if (current.Value == key)
+            return current;
+        current = key < current.Value ? current.Left : current.Right;
+    }
+    return null;
+}
+
+record Node(int Value, Node? Left = null, Node? Right = null);
 ```
+
+Чтобы найти 7, посещаем узлы 10, 5 и 7. Итеративный поиск хранит ссылку только на текущий узел и использует `O(1)` дополнительной памяти.
 
 Сложность:
 
