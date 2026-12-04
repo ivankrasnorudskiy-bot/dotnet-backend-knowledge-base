@@ -23,3 +23,10 @@ Desktop.ini
 # IDE
 .idea/
 .vscode/
+
+# Nested Obsidian vault
+/C Sharp/.obsidian/
+
+# Temporary generation files
+/tmp/
+/output/
