@@ -12,9 +12,11 @@ WaitHandle. Он играет роль оболочки для дескрипт�
 
 В базовом классе WaitHandle имеется поле SafeWaitHandle, содержащее дескриптор ядра Win32. Это поле инициализируется в момент создания класса, производного от WaitHandle. Кроме того, класс WaitHandle предоставляет открытые  
 методы, которые наследуются всеми производными классами. Каждый из вызываемых конструкциями режима ядра методов обеспечивает полную защиту памяти.  
-Вот наиболее интересные открытые методы класса WaitHandle (перегруженные  
-версии некоторых методов не показаны):  
-```cs  public abstract class WaitHandle : MarshalByRefObject, IDisposable {  
+Ниже — выдержка из API WaitHandle. Показаны сигнатуры методов без тел реализации.
+
+```csharp
+public abstract class WaitHandle : MarshalByRefObject, IDisposable
+{
 // Реализация WaitOne вызывает функцию Win32 WaitForSingleObjectEx.  
 public virtual Boolean WaitOne();  
 public virtual Boolean WaitOne(Int32 millisecondsTimeout);  
@@ -34,7 +36,8 @@ public const Int32 WaitTimeout = 258; // Возвращается WaitAny
 // Реализация Dispose вызывает функцию Win32  
 // CloseHandle – НЕ ВЫЗЫВАЙТЕ ЕЕ!  
 public void Dispose();  
-}  ```
+}
+```
 
 Здесь следует сделать несколько замечаний:  
 - Метод WaitOne класса WaitHandle блокирует текущий поток до активизации  объектом ядра. Он вызывает Win32-функцию WaitForSingleObjectEx. Значение  true возвращается, если объект был активизирован. Если же время ожидания  истекло, возвращается значение false.  
