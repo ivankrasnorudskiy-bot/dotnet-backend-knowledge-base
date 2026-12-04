@@ -3,7 +3,7 @@
 Copyright © 2025–2026 Ivan Krasnorudskiy. Все права защищены.
 
 Оригинальный репозиторий:
-https://github.com/ivankrasnorudskiy-bot/obsidian_backend_dotnet
+https://github.com/ivankrasnorudskiy-bot/dotnet-backend-knowledge-base
 
 ## 1. Область применения
 

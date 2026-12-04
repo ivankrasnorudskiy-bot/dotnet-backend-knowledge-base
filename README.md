@@ -37,10 +37,10 @@
 2. Клонируйте репозиторий:
 
    ```bash
-   git clone https://github.com/ivankrasnorudskiy-bot/obsidian_backend_dotnet.git
+   git clone https://github.com/ivankrasnorudskiy-bot/dotnet-backend-knowledge-base.git
    ```
 
-3. В Obsidian выберите **Open folder as vault** и откройте папку `obsidian_backend_dotnet`.
+3. В Obsidian выберите **Open folder as vault** и откройте папку `dotnet-backend-knowledge-base`.
 4. Откройте **Graph view** или начните с одного из основных разделов базы знаний.
 
 Дополнительные плагины для открытия базы не требуются. Базовые настройки графа включены в репозиторий.
