@@ -1,0 +1,41 @@
+name: "Предложение новой темы"
+description: "Предложить новый материал или расширение существующего"
+title: "[Тема]: "
+labels: ["enhancement"]
+
+body:
+  - type: dropdown
+    id: section
+    attributes:
+      label: Раздел базы знаний
+      options:
+        - C Sharp и .NET
+        - Алгоритмы и структуры данных
+        - Архитектура
+        - Хранилища данных
+        - Другое
+    validations:
+      required: true
+
+  - type: textarea
+    id: topic
+    attributes:
+      label: Предлагаемая тема
+      description: Какой информации не хватает в базе знаний?
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Обоснование
+      description: Почему эта тема полезна разработчикам?
+    validations:
+      required: false
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Рекомендуемые источники
+    validations:
+      required: false

@@ -1,0 +1,36 @@
+name: "Техническая ошибка"
+description: "Сообщить об ошибке или неточности в материалах"
+title: "[Ошибка]: "
+labels: ["bug"]
+
+body:
+  - type: input
+    id: article
+    attributes:
+      label: Заметка
+      description: Укажите название или путь к заметке
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Описание ошибки
+      description: Что именно изложено некорректно?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое исправление
+    validations:
+      required: false
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: Источники информации
+      description: Документация, статьи или другие источники
+    validations:
+      required: false

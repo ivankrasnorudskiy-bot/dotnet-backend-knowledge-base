@@ -1,0 +1,33 @@
+name: "Улучшение графа Obsidian"
+description: "Предложить улучшение структуры или связей заметок"
+title: "[Граф]: "
+labels: ["documentation"]
+
+body:
+  - type: dropdown
+    id: improvement
+    attributes:
+      label: Тип улучшения
+      options:
+        - Битая ссылка
+        - Отсутствующая связь
+        - Дублирование заметок
+        - Изменение структуры
+        - Другое
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Описание проблемы
+      description: Укажите затронутые заметки и связи
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое улучшение
+    validations:
+      required: false
