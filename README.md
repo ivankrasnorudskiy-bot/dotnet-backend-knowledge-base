@@ -9,7 +9,7 @@
 ## Граф знаний
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/c6fd2453-d356-474a-963b-d60a440880bc" alt="Граф знаний Backend .NET в Obsidian" width="900" />
+  <img src="./.github/assets/knowledge-graph.png" alt="Граф знаний Backend .NET в Obsidian" width="900" />
 </p>
 
 База знаний организована в виде взаимосвязанных заметок, схем и холстов (Canvas). Для полноценной навигации и визуализации связей рекомендуется использовать Obsidian.

@@ -1,6 +1,5 @@
 # Что такое CORS?
 
-
 CORS (Cross-Origin Resource Sharing) - это механизм безопасности, который дает возможность веб-приложениям делать запросы к ресурсам на другом домене. По умолчанию браузеры блокируют такие запросы из-за политики одного источника (Same-Origin Policy), но CORS даёт возможность явно разрешать их.
 
 ## Как работает CORS
@@ -22,27 +21,26 @@ CORS (Cross-Origin Resource Sharing) - это механизм безопасн�
 
 В ASP.NET Core CORS настраивается через middleware. Можно указать, какие домены, методы и заголовки разрешены для определённых конечных точек API.
 
-Пример настройки CORS в Program.cs:
-
-```csharp
-var builder = WebApplication.CreateBuilder(args);
-
-builder.Services.AddCors(options =>
-{
-    options.AddPolicy("AllowSpecificOrigin",
-        policy => policy.WithOrigins("https://example.com")
-                        .AllowAnyMethod()
-                        .AllowAnyHeader());
-});
-
-var app = builder.Build();
-
-app.UseCors("AllowSpecificOrigin");
-app.UseAuthorization();
-app.MapControllers();
-
-app.Run();
-```
+> [!example] Пример настройки CORS в Program.cs
+> ```csharp
+> var builder = WebApplication.CreateBuilder(args);
+>
+> builder.Services.AddCors(options =>
+> {
+>     options.AddPolicy("AllowSpecificOrigin",
+>         policy => policy.WithOrigins("https://example.com")
+>                         .AllowAnyMethod()
+>                         .AllowAnyHeader());
+> });
+>
+> var app = builder.Build();
+>
+> app.UseCors("AllowSpecificOrigin");
+> app.UseAuthorization();
+> app.MapControllers();
+>
+> app.Run();
+> ```
 
 ## Безопасность при настройке CORS
 
