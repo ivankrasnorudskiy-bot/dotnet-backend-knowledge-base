@@ -1,3 +1,5 @@
+# Equals
+
 Правильное сравнивание типов в .NET  всегда является проблемой не только для новичков, но и для опытных разработчиков. Сегодня мы рассмотрим как правильно сравнивать ссылочные (reference) и значимые (value) типы в .NET.
 
 ## Сравнение типов через Equals() и == в Reference Type 
@@ -17,7 +19,7 @@
 
 Стоить отметить, что `==` и `RefefenceEquals` работает идентично, сравнивая **ссылки** на объекты в heap'е, а значит при выполнении данного кода
 
-```cs
+```csharp
  public class Program
     {
         public static async Task Main()
@@ -54,7 +56,7 @@ False
 
 Как работает метод `virtual bool Equals,` обратимся к исходному коду .NET Framework'a
 
-```cs
+```csharp
 public virtual bool Equals(Object obj)
    {
         return RuntimeHelpers.Equals(this, obj);
@@ -67,7 +69,7 @@ public virtual bool Equals(Object obj)
 
 Например, перепишем наш старый пример, где переопределим метод `Equals`:
 
-```cs
+```csharp
  public class Program
     {
         public static async Task Main()
@@ -117,7 +119,7 @@ False
 
 Его исходный код выглядит следующим образом:
 
-```cs
+```csharp
  public static bool Equals(Object objA, Object objB) 
     {
         if (objA==objB) {
@@ -136,7 +138,7 @@ False
 
 Метод `ValueType.Equals(Object)` переопределяет `Object.Equals(Object)` и реализует свою функцию, вот исходный код с .NET Framework:
 
-```cs
+```csharp
  [Serializable]
 [System.Runtime.InteropServices.ComVisible(true)]
     public abstract class ValueType {
@@ -201,7 +203,7 @@ False
 
 Пример реализации:
 
-```cs
+```csharp
  public class Program
     {
         public static async Task Main()
@@ -239,71 +241,69 @@ False
 
 Проверка на равенство так же может быть выполнена  через сравнение больше/меньше/равно. Для этого используются операторы сравнения `</>`, интерфейсы `IComparable` (аналог метода `Equals(object)`), `IComparable<T>` (аналог интерфейса IEquatable<T>)
 
-Пример реализации:
-
-```
-public class Program
-    {
-        public static async Task Main()
-        {
-            var obj1 = new TestClass
-            {
-                Count = 2
-            };
-            var obj2 = new TestClass
-            {
-                Count = 2
-            };
-
-            Console.WriteLine(obj1.CompareTo(obj2));
-        }
-    }
-
-    class TestClass : IComparable<TestClass>
-    {
-        public int Count { get; set; }
-
-        public int CompareTo(TestClass other)
-        {
-            return ReferenceEquals(this, other) ? 0 : Count.CompareTo(other.Count);
-        }
-    }
-```
+> [!example] Пример реализации
+> ```
+> public class Program
+>     {
+>         public static async Task Main()
+>         {
+>             var obj1 = new TestClass
+>             {
+>                 Count = 2
+>             };
+>             var obj2 = new TestClass
+>             {
+>                 Count = 2
+>             };
+>
+>             Console.WriteLine(obj1.CompareTo(obj2));
+>         }
+>     }
+>
+>     class TestClass : IComparable<TestClass>
+>     {
+>         public int Count { get; set; }
+>
+>         public int CompareTo(TestClass other)
+>         {
+>             return ReferenceEquals(this, other) ? 0 : Count.CompareTo(other.Count);
+>         }
+>     }
+> ```
 
 ### IStructuralEquatable
 
 `IStructuralEquatable` работает в паре с интерфейсом `IEqualityComparer`. Интерфейс `IStructuralEquatable` реализуют такие классы как `System.Array` или `System.Tuple`. `IStructuralEquality` декларирует то, что тип может составлять более крупные объекты, которые реализуют семантику значимых типов и вряд ли когда-либо нам потребуется его самостоятельно реализовывать.
 
-Пример реализации этого интерфейса можно подсмотреть в `System.Array`:
-
-```cs
-bool IStructuralEquatable.Equals(object other, IEqualityComparer comparer)
-		{
-			if (other == null)
-			{
-				return false;
-			}
-			if (object.ReferenceEquals(this, other))
-			{
-				return true;
-			}
-			Array array = other as Array;
-			if (array == null || array.Length != this.Length)
-			{
-				return false;
-			}
-			for (int i = 0; i < array.Length; i++)
-			{
-				object value = this.GetValue(i);
-				object value2 = array.GetValue(i);
-				if (!comparer.Equals(value, value2))
-				{
-					return false;
-				}
-			}
-			return true;
-		}
-```
+> [!example] Пример реализации этого интерфейса можно подсмотреть в `System.Array`
+> ```cs
+> bool IStructuralEquatable.Equals(object other, IEqualityComparer comparer)
+> 		{
+> 			if (other == null)
+> 			{
+> 				return false;
+> 			}
+> 			if (object.ReferenceEquals(this, other))
+> 			{
+> 				return true;
+> 			}
+> 			Array array = other as Array;
+> 			if (array == null || array.Length != this.Length)
+> 			{
+> 				return false;
+> 			}
+> 			for (int i = 0; i < array.Length; i++)
+> 			{
+> 				object value = this.GetValue(i);
+> 				object value2 = array.GetValue(i);
+> 				if (!comparer.Equals(value, value2))
+> 				{
+> 					return false;
+> 				}
+> 			}
+> 			return true;
+> 		}
+> ```
 
 Алгоритм реализации такого интерфейса в  `System.Array` прост:
 

@@ -1,3 +1,5 @@
+# String Builder
+
 `StringBuilder` в C# — это класс из пространства имён `System.Text`, предназначенный для эффективной работы со строками, когда требуется выполнять множество операций изменения (добавление, вставка, удаление).
 
 ## Проблема конкатенации через `string`
@@ -20,18 +22,19 @@ for (int i = 0; i < 1000; i++)
 
 ### Пример использования
 
-```csharp
-using System.Text;
-
-StringBuilder sb = new StringBuilder();
-
-for (int i = 0; i < 1000; i++)
-{
-    sb.Append(i.ToString());
-}
-
-string result = sb.ToString();
-```
+> [!example] Сценарий
+> ```csharp
+> using System.Text;
+>
+> StringBuilder sb = new StringBuilder();
+>
+> for (int i = 0; i < 1000; i++)
+> {
+>     sb.Append(i.ToString());
+> }
+>
+> string result = sb.ToString();
+> ```
 
 ## Основные методы
 
@@ -43,14 +46,15 @@ string result = sb.ToString();
 
 ### Пример с методами
 
-```csharp
-StringBuilder sb = new StringBuilder("Hello");
-sb.Append(" World");
-sb.Insert(5, ",");
-sb.Replace("World", "C#");
-sb.Remove(0, 6);
-string result = sb.ToString(); // "C#"
-```
+> [!example] Сценарий
+> ```csharp
+> StringBuilder sb = new StringBuilder("Hello");
+> sb.Append(" World");
+> sb.Insert(5, ",");
+> sb.Replace("World", "C#");
+> sb.Remove(0, 6);
+> string result = sb.ToString(); // "C#"
+> ```
 
 ## Когда использовать `StringBuilder`
 
@@ -93,25 +97,26 @@ string result = sb.ToString(); // "C#"
 
 ## Пример упрощённой схемы
 
-```csharp
-class StringBuilder
-{
-    private char[] buffer;
-    private int length;
-
-    public void Append(string value)
-    {
-        // Проверка хватает ли длины, если нет — увеличить.
-        // Копирование символов value в buffer начиная с position = length
-        // length += value.Length
-    }
-
-    public override string ToString()
-    {
-        // Создать string из buffer[0..length]
-    }
-}
-```
+> [!example] Сценарий
+> ```csharp
+> class StringBuilder
+> {
+>     private char[] buffer;
+>     private int length;
+>
+>     public void Append(string value)
+>     {
+>         // Проверка хватает ли длины, если нет — увеличить.
+>         // Копирование символов value в buffer начиная с position = length
+>         // length += value.Length
+>     }
+>
+>     public override string ToString()
+>     {
+>         // Создать string из buffer[0..length]
+>     }
+> }
+> ```
 
 ## Почему это быстрее, чем string?
 

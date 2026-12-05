@@ -13,19 +13,20 @@
 
 ## Пример политики для публичного каталога
 
-```csharp
-builder.Services.AddOutputCache(options =>
-    options.AddPolicy("Catalog", policy => policy
-        .Expire(TimeSpan.FromSeconds(30))
-        .SetVaryByQuery("page", "language")));
-
-// После builder.Build()
-app.UseOutputCache();
-app.MapGet("/catalog", (int page, string language) =>
-    Results.Ok(new { page, language })).CacheOutput("Catalog");
-```
-
-Запросы к разным страницам или языкам получают разные записи. В реальном каталоге обработчик читает товары из хранилища. По умолчанию output caching исключает, в частности, аутентифицированные запросы и ответы, устанавливающие cookie. Для пользовательского кабинета общий кэш ответа опасен: в нём могут оказаться персональные данные.
+> [!example] Сценарий
+> ```csharp
+> builder.Services.AddOutputCache(options =>
+>     options.AddPolicy("Catalog", policy => policy
+>         .Expire(TimeSpan.FromSeconds(30))
+>         .SetVaryByQuery("page", "language")));
+>
+> // После builder.Build()
+> app.UseOutputCache();
+> app.MapGet("/catalog", (int page, string language) =>
+>     Results.Ok(new { page, language })).CacheOutput("Catalog");
+> ```
+>
+> Запросы к разным страницам или языкам получают разные записи. В реальном каталоге обработчик читает товары из хранилища. По умолчанию output caching исключает, в частности, аутентифицированные запросы и ответы, устанавливающие cookie. Для пользовательского кабинета общий кэш ответа опасен: в нём могут оказаться персональные данные.
 
 ## Актуальность и нагрузка
 

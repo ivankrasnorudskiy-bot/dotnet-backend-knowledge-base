@@ -1,3 +1,5 @@
+# ValueTask
+
 **Используют, если есть вероятность, что метод будет выполнен синхронно.**
 
 `ValueTask` был внедрен в C# начиная с версии .NET Core 2.1 для решения нескольких ключевых проблем, связанных с производительностью и избыточным созданием объектов при использовании `Task`. Чтобы понять, зачем нужен `ValueTask`, важно представить контекст работы `Task` и соответствующие сценарии.
@@ -8,15 +10,14 @@
 
 `Task` представляет собой объект, используемый для обработки асинхронных операций. Когда вы вызываете метод с возвратом значения `Task` (например, `async Task<int>`), его результат всегда будет возвращаться в виде выделенного объекта `Task<T>`. Даже если операция завершена синхронно или её выполнение не требует ожидания, `Task` будет выделен в куче (heap), что приводит к ненужным нагрузкам на сборщик мусора и снижению производительности, особенно в критичных высоконагруженных сценариях.
 
-Пример:
-
-```csharp
-async Task<string> GetDataAsync()
-{
-    // Если результат уже доступен (например, в кэше):
-    return "Cached result";
-}
-```
+> [!example] Пример
+> ```csharp
+> async Task<string> GetDataAsync()
+> {
+>     // Если результат уже доступен (например, в кэше):
+>     return "Cached result";
+> }
+> ```
 
 В этом случае метод всё равно создаст объект `Task<string>`, даже если результат можно вернуть сразу.
 
@@ -47,25 +48,24 @@ public struct ValueTask<T>
 
 Одним из главных преимуществ `ValueTask` является предотвращение ненужного выделения памяти в случаях, когда результат уже доступен. Например, синхронные операции, выполненные немедленно, или операции с использованием кэша, не требуют создания объекта `Task` в куче, работая вместо этого с структурой (значимым типом), которая более эффективна с точки зрения памяти.
 
-Пример:
-
-```csharp
-private static readonly ValueTask<string> _cachedResult = new ValueTask<string>("Cached result");
-
-public ValueTask<string> GetDataAsync(bool fromCache)
-{
-    if (fromCache)
-    {
-        // Результат доступен сразу — возвращаем ValueTask без выделения Task
-        return _cachedResult;
-    }
-    else
-    {
-        // Создаём настоящую асинхронную операцию
-        return new ValueTask<string>(Task.Run(() => "Fetched result"));
-    }
-}
-```
+> [!example] Пример
+> ```csharp
+> private static readonly ValueTask<string> _cachedResult = new ValueTask<string>("Cached result");
+>
+> public ValueTask<string> GetDataAsync(bool fromCache)
+> {
+>     if (fromCache)
+>     {
+>         // Результат доступен сразу — возвращаем ValueTask без выделения Task
+>         return _cachedResult;
+>     }
+>     else
+>     {
+>         // Создаём настоящую асинхронную операцию
+>         return new ValueTask<string>(Task.Run(() => "Fetched result"));
+>     }
+> }
+> ```
 
 Здесь, если данные находятся в кэше, `ValueTask` экономит ресурсы за счёт отсутствия создания объекта `Task`.
 
@@ -83,23 +83,22 @@ public ValueTask<string> GetDataAsync(bool fromCache)
 
 `ValueTask` позволяет одинаково хорошо обрабатывать как синхронные, так и асинхронные операции в одном методе. Это делает реализацию универсальной — вам не нужно создавать разные версии методов для синхронной и асинхронной задачи.
 
-Пример:
-
-```csharp
-public ValueTask<string> GetDataAsync(bool returnImmediate)
-{
-    if (returnImmediate)
-    {
-        // Синхронное выполнение
-        return new ValueTask<string>("Immediate result");
-    }
-    else
-    {
-        // Асинхронная операция
-        return new ValueTask<string>(DoAsynchronousOperation());
-    }
-}
-```
+> [!example] Пример
+> ```csharp
+> public ValueTask<string> GetDataAsync(bool returnImmediate)
+> {
+>     if (returnImmediate)
+>     {
+>         // Синхронное выполнение
+>         return new ValueTask<string>("Immediate result");
+>     }
+>     else
+>     {
+>         // Асинхронная операция
+>         return new ValueTask<string>(DoAsynchronousOperation());
+>     }
+> }
+> ```
 
 Здесь метод может легко обрабатывать оба сценария.
 

@@ -1,3 +1,5 @@
+# ConcurrentDictionary
+
 `ConcurrentDictionary<TKey, TValue>` в C# — это мощная и гибкая потокобезопасная коллекция, которая реализует структуру данных "словарь" (или хэш-таблица) и обеспечивает безопасный доступ из нескольких потоков без необходимости вручную управлять блокировками. Давайте подробно рассмотрим его внутреннюю структуру и алгоритмы, используемые для достижения высокой производительности и безопасности в многопоточной среде.
 
 ### Основная структура данных
@@ -115,7 +117,7 @@ foreach (var pair in cache)
 
 в условиях конкурентного доступа GetOrAdd может вызвать делегат-фабрику для одного ключа сильно больше одного раза. Если так делать нельзя или дорого, достаточно обернуть значение в Lazy:
 
-```cs
+```csharp
 var dictionary = new ConcurrentDictionary<MyKey, Lazy<MyValue>>();
 
 var lazyMode = LazyThreadSafetyMode.ExecutionAndPublication;
@@ -124,4 +126,3 @@ var value = dictionary
     .GetOrAdd(key, _ => new Lazy<MyValue>(() => new MyValue(), lazyMode))
     .Value;
 ```
-

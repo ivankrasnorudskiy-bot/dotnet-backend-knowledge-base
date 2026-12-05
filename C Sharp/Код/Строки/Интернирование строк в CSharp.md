@@ -1,8 +1,10 @@
-### Интернирование строк в C#
+# Интернирование строк в CSharp
+
+## Интернирование строк в C#
 
 Интернирование строк — это механизм, который позволяет оптимизировать использование памяти и повысить производительность работы со строками. Он основан на использовании пула строк, где хранятся уникальные экземпляры строк.
 
-### Как это работает:
+## Как это работает:
 
 1. **Пул строк**:
    - .NET поддерживает специальный пул строк, где хранятся строковые литералы и строки, явно добавленные в пул.
@@ -16,21 +18,22 @@
    - `string.Intern` добавляет строку в пул или возвращает уже существующий экземпляр.
    - `string.IsInterned` возвращает ссылку на строку из пула, если она там есть, иначе `null`.
 
-### Пример кода:
+## Пример кода:
 
-```csharp
-string first = "example";
-string second = "example";
-string third = new string("example".ToCharArray());
+> [!example] Сценарий
+> ```csharp
+> string first = "example";
+> string second = "example";
+> string third = new string("example".ToCharArray());
+>
+> Console.WriteLine(ReferenceEquals(first, second)); // true
+> Console.WriteLine(ReferenceEquals(first, third));  // false
+>
+> string interned = string.Intern(third);
+> Console.WriteLine(ReferenceEquals(first, interned)); // true
+> ```
 
-Console.WriteLine(ReferenceEquals(first, second)); // true
-Console.WriteLine(ReferenceEquals(first, third));  // false
-
-string interned = string.Intern(third);
-Console.WriteLine(ReferenceEquals(first, interned)); // true
-```
-
-### Особенности:
+## Особенности:
 
 - Интернированные строки живут столько же, сколько соответствующий контекст загрузки runtime, поэтому не следует помещать в пул неограниченное количество динамических значений.
 - Интернирование полезно для часто повторяющихся неизменяемых значений, но не заменяет обычное сравнение строк.
